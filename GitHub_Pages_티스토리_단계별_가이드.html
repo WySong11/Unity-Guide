@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Pages × 티스토리 | TemplateMD 배포 가이드</title>
+<style>
+:root { --bg:#f5f8fc; --surface:#fff; --ink:#14253a; --muted:#62758e; --line:#dce5f0; --navy:#101f37; --blue:#335dd7; --green:#087c71; --code:#102038; --shadow:0 10px 35px #142b5010; }
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:#2552c5}a:hover{text-decoration:none} button,input{font:inherit} .wrap{max-width:1060px;margin:0 auto;padding:24px 22px 90px}.hero{border-radius:24px;padding:45px 48px;background:linear-gradient(118deg,#102848,#1c4b70 75%,#087b76);color:#fff;box-shadow:var(--shadow)}.eyebrow{font-weight:800;color:#94edd5;letter-spacing:.14em;font-size:12px}.hero h1{font-size:clamp(27px,4vw,41px);line-height:1.4;letter-spacing:-.055em;margin:15px 0}.hero p{color:#dce7f7;margin:0;max-width:750px}.hero .flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:21px}.flags span{border:1px solid #ffffff51;padding:3px 13px;border-radius:99px;font-size:12px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px}nav a{text-decoration:none;font-size:12px;font-weight:750;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px}.section{scroll-margin-top:14px;margin:54px 0 0}.section h2{font-size:26px;letter-spacing:-.04em;margin:0 0 16px}.sub{color:var(--muted);margin:-9px 0 19px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.flow>div{padding:15px 11px;text-align:center;border-radius:12px;background:white;border:1px solid var(--line)}.flow b{display:block;font-size:13px}.flow span{display:block;font-size:11px;color:var(--muted)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:var(--shadow)}.step .num{font-size:11px;color:var(--green);font-weight:900;letter-spacing:.12em}.step h3{font-size:17px;line-height:1.5;margin:8px 0 9px}.step p{margin:0 0 12px;color:var(--muted);font-size:13px}.step ul{font-size:13px;margin:9px 0;padding-left:21px}.step li{margin:4px 0}.config{display:inline-block;padding:3px 9px;border-radius:7px;background:#eaf1ff;color:#1e4dbe;font-weight:800;font-size:12px;margin:3px 3px 0 0}.code{background:var(--code);color:#dcecff;padding:17px;border-radius:12px;overflow:auto;font:12px/1.8 Consolas,"D2Coding",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.tree{background:#102038;color:#cde4ff;padding:21px 24px;border-radius:13px;font:13px/1.8 Consolas,monospace;white-space:pre;overflow:auto}.callout{background:#eaf5ff;border:1px solid #b9dbfa;color:#265b84;padding:14px 18px;border-radius:11px;margin:18px 0;font-size:13px}.callout.warn{background:#fff7ea;border-color:#f0d5aa;color:#885619}.generator{background:var(--surface);padding:27px;border-radius:17px;border:1px solid var(--line);box-shadow:var(--shadow)}.fields{display:grid;grid-template-columns:1fr 1.2fr .55fr;gap:13px}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px}.field input{width:100%;padding:10px 12px;border:1px solid #bdcadd;border-radius:9px;background:white;color:var(--ink)}.field input:focus{outline:2px solid #9ebafa}.urlrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:17px 0 10px}.urlrow code{background:#eef4ff;color:#1e4dbe;padding:5px 9px;border-radius:6px;font-size:12px;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.action{border:0;background:var(--blue);color:white;cursor:pointer;font-size:13px;font-weight:800;border-radius:9px;padding:10px 15px;text-decoration:none}.action.secondary{background:#eef3ff;color:#2248aa}.action:hover{filter:brightness(1.08)}.caption{color:var(--muted);font-size:12px;margin-top:11px}.tablewrap{overflow:auto;border-radius:13px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:530px;font-size:13px;background:#fff}td,th{border-bottom:1px solid var(--line);padding:13px 15px;text-align:left;vertical-align:top}th{background:#eaf0fa;color:#25486d}tr:last-child td{border:0}.qa details{border:1px solid var(--line);background:white;margin:8px 0;border-radius:10px;padding:13px 17px}.qa summary{font-size:14px;font-weight:800;cursor:pointer}.qa p{font-size:13px;color:var(--muted);margin:9px 0 0}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkgrid label{display:flex;gap:9px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;font-size:13px;align-items:flex-start}.checkgrid input{margin-top:7px;accent-color:var(--green)}.footer{margin-top:65px;padding:25px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:760px){.wrap{padding:12px 13px 50px}.hero{padding:26px 22px;border-radius:17px}.steps,.checkgrid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.section{margin-top:40px}.step{padding:20px}.generator{padding:18px}.section h2{font-size:23px}}@media print{nav,.actions{display:none}.wrap{max-width:none}.hero,.step,.generator{box-shadow:none}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" id="top"><div class="eyebrow">UNITY × CODEX · PUBLISHING GUIDE</div><h1>GitHub Pages에 게시하고<br>티스토리에 그대로 보여주기</h1><p>TemplateMD 파일별 사용 가이드의 원본 디자인과 검색·필터·목차를 GitHub Pages에서 유지하고, 티스토리 본문에는 iframe으로 표시하는 방법입니다.</p><div class="flags"><span>정적 HTML</span><span>초보자 단계별 안내</span><span>iframe 코드 자동 생성</span><span>PC · 모바일 대응</span></div></header>
+<nav><a href="#package">구성 파일</a><a href="#github">① GitHub Pages</a><a href="#tistory">② 티스토리</a><a href="#generator">③ 코드 만들기</a><a href="#verification">④ 검증</a><a href="#faq">FAQ</a></nav>
+<section class="section" id="package"><h2>전체 작업 순서</h2><p class="sub">파일을 업로드하고 GitHub Pages 주소를 얻은 후, 그 주소를 티스토리에 넣습니다.</p>
+<div class="flow"><div><b>1. 저장소 만들기</b><span>GitHub Public</span></div><div><b>2. 파일 업로드</b><span>index.html</span></div><div><b>3. Pages 켜기</b><span>main / (root)</span></div><div><b>4. iframe 입력</b><span>티스토리 HTML 모드</span></div><div><b>5. 검증 및 게시</b><span>PC · 모바일</span></div></div>
+<div class="callout warn"><strong>중요:</strong> 이 ZIP은 배포 준비용입니다. GitHub에 자동 업로드한 것은 아닙니다. 저장소를 생성하고 Pages를 설정해야 공개 주소가 생깁니다. 공개된 웹페이지에는 누구나 접근할 수 있으므로 민감한 원본 파일은 올리지 마세요.</div>
+<div class="tree">TemplateMD_GitHub_Pages_배포패키지/
+├── 01_GitHub_Pages_업로드/
+│   ├── index.html       ← GitHub 저장소 루트에 업로드
+│   └── .nojekyll        ← 빈 파일, 같이 업로드
+├── 02_티스토리_삽입코드/
+│   ├── 티스토리_iframe_삽입코드.html
+│   └── 티스토리_iframe_삽입코드.txt
+└── 03_단계별_가이드/
+    ├── GitHub_Pages_티스토리_단계별_가이드.html
+    └── README.md</div>
+<div class="callout">업로드할 것은 <strong>01_GitHub_Pages_업로드 폴더 자체가 아니라 그 안의 파일 2개</strong>입니다. ZIP을 GitHub에 그대로 업로드하면 자동으로 압축 해제되지 않습니다.</div></section>
+<section class="section" id="github"><h2>① GitHub Pages 만들기</h2><p class="sub">이 단계에서 웹사이트 주소를 확보합니다.</p>
+<div class="steps">
+<article class="step"><span class="num">STEP 01</span><h3>GitHub 저장소 만들기</h3><p><a href="https://github.com/new" target="_blank" rel="noopener noreferrer">GitHub 새 저장소 만들기</a>를 열어 저장소를 생성합니다.</p><ul><li>Repository name: <code>unity-codex-template-guide</code> (예시)</li><li>Visibility: <b>Public</b></li><li>기존 저장소를 사용해도 됩니다.</li></ul><p>입력한 저장소명은 뒤에 표시될 URL의 일부가 됩니다.</p></article>
+<article class="step"><span class="num">STEP 02</span><h3>정적 웹페이지 파일 업로드</h3><p>저장소 화면의 <b>Add file → Upload files</b>에서 다음 두 파일을 루트에 올린 다음 <b>Commit changes</b>를 누릅니다.</p><div class="code">index.html
+.nojekyll  (빈 파일)</div><p>업로드 후 저장소 상단 파일 목록에서 <code>index.html</code>을 바로 볼 수 있어야 합니다.</p></article>
+<article class="step"><span class="num">STEP 03</span><h3>Pages 게시 설정</h3><p>저장소의 <b>Settings → Pages</b>로 이동합니다.</p><ul><li>Build and deployment → Source</li><li><span class="config">Deploy from a branch</span></li><li>Branch <span class="config">main</span></li><li>Folder <span class="config">/(root)</span></li><li><b>Save</b> 클릭</li></ul><p>저장소 기본 브랜치가 <code>main</code>이 아닌 경우 실제 브랜치명을 사용합니다.</p></article>
+<article class="step"><span class="num">STEP 04</span><h3>실제 웹페이지 열기</h3><p>같은 <b>Settings → Pages</b> 화면에서 <b>Visit site</b>를 눌러 게시된 페이지를 확인합니다.</p><div class="code">https://GITHUB_USERNAME.github.io/REPOSITORY_NAME/</div><p>404가 나오면 아직 배포가 끝나지 않았거나 파일 위치/브랜치가 잘못된 것일 수 있습니다.</p></article>
+</div>
+</section>
+<section class="section" id="tistory"><h2>② 티스토리에 iframe 삽입</h2><p class="sub">GitHub Pages에서 표시되는 URL을 이용합니다. 티스토리 편집창 안에 원본 HTML 전체를 붙여 넣지 않습니다.</p>
+<div class="steps">
+<article class="step"><span class="num">STEP 05</span><h3>글쓰기에서 HTML 모드로 이동</h3><p>티스토리 <b>글쓰기 → 기본모드 → HTML</b>로 전환합니다. 본문에서 삽입할 위치를 정합니다.</p><p>기존에 파일 첨부 카드가 있다면 필요에 따라 지웁니다.</p></article>
+<article class="step"><span class="num">STEP 06</span><h3>iframe 코드 붙여 넣기</h3><p>아래 생성기에서 <b>GitHub 사용자명·저장소명</b>을 입력하면 실제 URL과 iframe 삽입 코드가 생성됩니다.</p><p>URL의 대소문자와 저장소 경로를 정확하게 확인하세요.</p></article>
+<article class="step"><span class="num">STEP 07</span><h3>비공개 저장 후 확인</h3><p>게시 전에 <b>비공개</b>로 저장하여 실제 글 페이지에서 iframe이 보이는지 테스트합니다.</p><p>티스토리에서 저장 후 iframe을 제거하는 경우에는 삽입이 어려울 수 있습니다.</p></article>
+<article class="step"><span class="num">STEP 08</span><h3>PC·모바일 레이아웃 조정</h3><p>본문이 너무 높거나 낮다면 <code>height="1400"</code>과 <code>height:1400px</code>을 함께 변경합니다.</p><p>화면이 좁으면 원본 사이트의 반응형 메뉴가 표시됩니다. iframe 내부 스크롤은 정상입니다.</p></article>
+</div></section>
+<section class="section" id="generator"><h2>③ 내 GitHub 주소로 iframe 코드 만들기</h2><p class="sub">아래 입력칸에 실제 사용자명과 저장소명을 입력하고 코드를 복사하여 사용하세요.</p>
+<div class="generator"><div class="fields"><div class="field"><label for="username">GitHub 사용자명</label><input id="username" type="text" value="GITHUB_USERNAME" autocomplete="off" spellcheck="false"></div><div class="field"><label for="repo">저장소명</label><input id="repo" type="text" value="unity-codex-template-guide" autocomplete="off" spellcheck="false"></div><div class="field"><label for="height">표시 높이(px)</label><input id="height" type="number" value="1400" min="400" max="6000" step="100"></div></div>
+<div class="urlrow"><strong>예상 주소</strong><code id="url"></code></div>
+<pre class="code" id="code"></pre>
+<div class="actions"><button type="button" id="copy" class="action">HTML 코드 복사</button><a id="visit" href="#" class="action secondary" target="_blank" rel="noopener noreferrer">GitHub Pages 주소 열기</a></div><p class="caption" id="message">이 코드는 티스토리 글쓰기의 HTML 모드에 붙여 넣습니다. 실제 사이트가 있는지 위 버튼으로 확인하세요.</p></div>
+<div class="callout">저장소 이름이 <code>사용자명.github.io</code>인 사용자 페이지(특수 저장소)라면 URL은 <code>https://사용자명.github.io/</code>로 끝납니다. GitHub Pages에서 표시한 실제 주소가 우선입니다.</div>
+</section>
+<section class="section" id="verification"><h2>④ 배포 후 점검하기</h2><div class="checkgrid"><label><input type="checkbox">GitHub 저장소 루트에 index.html 존재</label><label><input type="checkbox">Pages 설정에서 main / (root) 선택</label><label><input type="checkbox">실제 Pages URL이 오류 없이 열림</label><label><input type="checkbox">제목·13개 설명 카드·목차 표시</label><label><input type="checkbox">검색 및 카테고리 필터 정상 동작</label><label><input type="checkbox">코드 복사 및 모바일 메뉴 동작</label><label><input type="checkbox">티스토리 본문에서 iframe 표시</label><label><input type="checkbox">PC·모바일에서 iframe 내부 스크롤 확인</label></div>
+<div class="callout warn"><strong>상대 링크 처리:</strong> 원본 HTML에는 AGENTS.md 등 13개 원본 파일을 여는 링크가 있었으나 그 파일들은 첨부되지 않았습니다. 404 방지를 위해 게시용 파일에서 해당 버튼을 <b>원본 파일 미포함</b> 표시로 바꿨습니다. 설명 내용은 유지됩니다.</div></section>
+<section class="section qa" id="faq"><h2>자주 발생하는 문제</h2>
+<details><summary>GitHub Pages 화면이 404로 나오면?</summary><p>파일명이 <code>index.html</code>인지, 최상위 폴더에 있는지, Pages의 선택 브랜치가 실제 파일이 있는 브랜치인지 확인하세요. 배포 상태는 저장소의 <b>Actions</b> 또는 <b>Settings → Pages</b>에서 확인할 수 있습니다.</p></details>
+<details><summary>티스토리에 붙였는데 화면이 비어 있다면?</summary><p>먼저 GitHub Pages URL을 새 탭에서 열어 정상 로딩을 확인합니다. 티스토리 저장 후 HTML 모드로 다시 들어가 iframe 태그가 남아 있는지 살펴보세요. 플랫폼 또는 스킨 정책으로 iframe이 제거되는 경우에는 외부 링크 삽입 방식이 대안입니다.</p></details>
+<details><summary>티스토리 글 전체 높이에 맞춰 iframe을 자동 확장할 수 있나요?</summary><p>서로 다른 출처의 HTML 문서는 브라우저 보안 정책 때문에 티스토리 쪽에서 iframe 내부 전체 높이를 임의로 읽을 수 없습니다. 기본 패키지는 안전하고 단순한 고정 높이 + 내부 스크롤을 사용합니다. 별도 스크립트를 양쪽에 설치해 postMessage 방식으로 높이를 전달하는 것은 가능하지만 티스토리가 스크립트를 보존해야 합니다.</p></details>
+<details><summary>HTML에 들어 있는 원본 Markdown 파일 열기는 왜 클릭할 수 없나요?</summary><p>첨부된 것은 안내용 HTML 1개이며 AGENTS.md, MD/FILE.md 같은 원본 파일은 포함되지 않았습니다. 공개 사이트에서 깨진 링크(404)가 생기지 않도록 비활성화했습니다. 원본을 추가 게시할 경우 링크 복원과 보안 검토가 필요합니다.</p></details>
+<details><summary>GitHub Pages에 공개하면 내 Unity 프로젝트 소스도 공개되나요?</summary><p>아니요. 이 배포 패키지에는 설명용 HTML만 포함되어 있습니다. 다만 같은 공개 저장소에 다른 파일을 업로드하면 그 파일도 공개됩니다. 실제 프로젝트의 비밀번호, API 키, 내부 경로가 포함된 자료는 업로드하지 마세요.</p></details>
+</section>
+<footer class="footer">Unity × Codex · TemplateMD 배포 가이드 · UTF-8 / LF · 공식 참고: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener noreferrer">Creating a GitHub Pages site</a> / <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">Configuring a publishing source</a>. <a href="#top">맨 위로 ↑</a></footer>
+</div>
+<script>
+(function(){
+ const user=document.getElementById('username'),repo=document.getElementById('repo'),height=document.getElementById('height');
+ const url=document.getElementById('url'),out=document.getElementById('code'),visit=document.getElementById('visit'),message=document.getElementById('message');
+ function render(){
+  const u=user.value.trim().replace(/[^a-zA-Z0-9-]/g,'');
+  const r=repo.value.trim().replace(/[^a-zA-Z0-9._-]/g,'');
+  const h=Math.max(400,Math.min(6000,parseInt(height.value,10)||1400));
+  const sub=(r.toLowerCase()===u.toLowerCase()+'.github.io')?'':'/'+r;
+  const site='https://'+(u||'GITHUB_USERNAME')+'.github.io'+sub+'/';
+  url.textContent=site;visit.href=site;
+  out.textContent='<!-- 티스토리 HTML 모드에 삽입 -->\n<div style="width:100%;max-width:1200px;margin:0 auto;">\n  <iframe\n    src="'+site+'"\n    title="Unity × Codex | TemplateMD 파일별 사용 가이드"\n    width="100%"\n    height="'+h+'"\n    loading="lazy"\n    referrerpolicy="strict-origin-when-cross-origin"\n    style="display:block;width:100%;height:'+h+'px;border:1px solid #dfe6ef;border-radius:12px;background:#fff;"\n  ></iframe>\n</div>';
+ }
+ [user,repo,height].forEach(i=>i.addEventListener('input',render));
+ document.getElementById('copy').addEventListener('click',async function(){
+   const val=out.textContent;
+   try { await navigator.clipboard.writeText(val);message.textContent='코드를 복사했습니다. 티스토리 HTML 모드에 붙여 넣으세요.';}
+   catch(e){const range=document.createRange();range.selectNodeContents(out);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);message.textContent='복사를 사용할 수 없어 코드를 선택했습니다. Ctrl+C로 복사하세요.';}
+ });
+ render();
+})();
+</script>
+</body>
+</html>
