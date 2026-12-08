@@ -1,0 +1,255 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>카메라 기준 캐릭터 이동</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f6fa;color:#17263a;font:16px/1.8 system-ui,'Malgun Gothic',sans-serif}main{max-width:1060px;margin:auto;padding:26px 32px 60px}header{background:#112b43;color:white;padding:42px 44px;border-radius:20px;margin:8px 0 24px;border-left:8px solid #36b5b0}header p{color:#c5e1e9;max-width:780px}h1{font-size:clamp(27px,4vw,40px);line-height:1.3;margin:10px 0}h2{font-size:25px;margin:0 0 16px;border-bottom:2px solid #d8e4ed;padding-bottom:9px}h3{font-size:19px;margin:22px 0 8px}section,nav{background:white;border:1px solid #dce5ed;border-radius:14px;margin:20px 0;padding:24px 28px}nav a{display:inline-block;margin:3px 16px 3px 0}a{color:#096878;text-underline-offset:3px}header small{letter-spacing:2px;font-weight:700;color:#8fe0dc}.meta{font-size:13px;color:#54677c}.call{background:#e9f6f5;border-left:4px solid #14877f;padding:12px 16px;margin:16px 0;border-radius:4px}.warn{background:#fff5e5;border-left-color:#ca8524}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{border:1px solid #dce5ed;border-radius:10px;padding:16px;background:#f8fafc}.panel h3{margin-top:0}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border-bottom:1px solid #dbe4ed;text-align:left;padding:10px 12px;vertical-align:top}th{background:#e8eff5;color:#173a50}td:first-child{font-weight:600}tr:nth-child(even) td{background:#f8fafc}pre{background:#142436;color:#e2edf5;padding:18px 20px;border-radius:8px;overflow:auto;font:13px/1.65 Consolas,'D2Coding','Malgun Gothic',monospace;tab-size:4;margin:0}code{font-family:Consolas,'Malgun Gothic',monospace}p code,li code,td code{background:#e8eef4;border-radius:4px;padding:2px 5px;color:#144e69}figure{margin:18px 0;padding:14px;border:1px solid #dbe4ed;border-radius:12px;background:#f8fafc}svg{width:100%;height:auto;display:block}figcaption{font-size:14px;color:#52647a;text-align:center;margin-top:8px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:8px 0;gap:10px}button{border:1px solid #9ab4c5;border-radius:6px;padding:7px 12px;background:white;color:#123b53;font:inherit;cursor:pointer}button:hover{background:#e7f5f5}label.check{display:block;border-bottom:1px solid #e1e8ef;padding:7px 0}input[type=checkbox]{accent-color:#087b78;margin-right:8px}input[type=range]{width:100%;accent-color:#087b78}.inspector{background:#303740;color:#e4eaf0;border-radius:8px;overflow:hidden;font-size:14px}.inspector h4{margin:0;padding:9px 14px;background:#242b32}.inspector .field{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:6px 13px;border-bottom:1px solid #404850}.inspector b{font-weight:500;background:#20262c;border:1px solid #515b66;padding:3px 8px;border-radius:3px;color:#fff}.steps li{margin:8px 0}.formula{font-size:19px;font-weight:700;text-align:center;padding:14px;background:#e8f3f6;border-radius:8px}.small{font-size:14px;color:#52647a}footer{text-align:center;color:#627489;font-size:13px} @media(max-width:700px){main{padding:12px}header{padding:24px}section,nav{padding:16px}.grid{grid-template-columns:1fr}table{font-size:13px}th,td{padding:7px}pre{font-size:12px}} @media print{body{background:white}main{max-width:none;padding:0}header,section,nav{border-radius:0}section{border:0;padding:10px 0}figure,.panel,table tr{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#111;background:#f4f4f4}button,nav,.interactive{display:none}h2,h3{break-after:avoid}header{print-color-adjust:exact} }</style></head><body><main><header><small>UNITY · 3D GAME DEVELOPMENT / LESSON 02</small><h1>카메라 기준 캐릭터 이동</h1><p>CharacterController와 InputActionProperty로 FreeLook 방향에 따라 이동하는 C# 구현 가이드</p><div>Unity 6.x · Cinemachine 3.1.8 기준 / 2.10.x 호환 안내 · 2026.12.08</div></header><nav><strong>학습 목차</strong><br><a href="#why">01. 카메라 기준 이동이란?</a><a href="#setup">02. Unity 씬 및 입력 준비</a><a href="#fullcode">03. 전체 C# 코드</a><a href="#core">04. 핵심 코드 단계별 해설</a><a href="#flow">05. Update와 점프 처리 흐름</a><a href="#inspector">06. Inspector 연결 및 캐릭터 회전</a><a href="#test">07. 실행 테스트 및 문제 해결</a><a href="#refs">08. 공식 문서와 적용 범위</a><br><button onclick="window.print()">인쇄 / PDF 저장</button></nav><section id="why"><h2>01. 카메라 기준 이동이란?</h2><p>기존 <code>new Vector3(input.x, 0f, input.y)</code>는 월드 XZ축을 기준으로 이동한다. FreeLook을 회전하면 W 키의 방향과 화면의 앞 방향이 달라진다. 이를 실제 Main Camera의 앞·오른쪽 벡터를 조합하는 방식으로 수정한다.</p><table><thead><tr><th>입력</th><th>기존</th><th>변경</th></tr></thead><tbody><tr><td>W</td><td>월드 +Z</td><td>카메라 앞</td></tr><tr><td>S</td><td>월드 -Z</td><td>카메라 뒤</td></tr><tr><td>A</td><td>월드 -X</td><td>카메라 왼쪽</td></tr><tr><td>D</td><td>월드 +X</td><td>카메라 오른쪽</td></tr><tr><td>Space</td><td>점프</td><td>점프 유지</td></tr></tbody></table><figure class="interactive"><div class="toolbar"><label for="yaw">카메라 Y축 회전: <strong id="yawText">45°</strong></label><button onclick="resetSim()">초기화</button></div><input id="yaw" type="range" min="0" max="360" step="15" value="45" oninput="drawMove()"><svg viewBox="0 0 640 380" role="img" aria-label="카메라 회전과 이동 방향"><defs><marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#267cb5"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#cc654c"/></marker><marker id="green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#088677"/></marker></defs><rect x="30" y="15" width="580" height="340" rx="12" fill="#eef3f7"/><g stroke="#aab8c5" stroke-dasharray="5 5"><path d="M320 25 V345 M55 185 H585"/><circle cx="320" cy="185" r="125" fill="none"/></g><g fill="#52647a" font-size="14"><text x="332" y="35">+Z (월드)</text><text x="535" y="174">+X (월드)</text></g><g id="cameraGroup" transform="rotate(45 320 185)"><path d="M320 300 L230 140 H410Z" fill="#2e7da3" opacity=".1"/><rect x="298" y="286" width="44" height="30" rx="5" fill="#344e63"/><path d="M307 286 L298 274 H342 L333 286Z" fill="#344e63"/><text x="320" y="335" font-size="13" text-anchor="middle" fill="#344e63">Camera</text><path d="M320 185 V100" stroke="#267cb5" stroke-width="4" marker-end="url(#blue)"/><path d="M320 185 H405" stroke="#cc654c" stroke-width="4" marker-end="url(#red)"/></g><circle cx="320" cy="185" r="13" fill="#233c52"/><text x="320" y="190" font-size="12" text-anchor="middle" fill="white">P</text><line id="moveArrow" x1="320" y1="185" x2="408.4" y2="96.6" stroke="#088677" stroke-width="6" stroke-linecap="round" marker-end="url(#green)"/></svg><div style="text-align:center"><button id="keyW" onclick="toggleKey('W')" aria-pressed="true">W</button><br><button id="keyA" onclick="toggleKey('A')">A</button> <button id="keyS" onclick="toggleKey('S')">S</button> <button id="keyD" onclick="toggleKey('D')">D</button></div><div class="formula" id="vectorText">입력 (0, 1) → 이동 (0.71, 0, 0.71)</div><figcaption>파란색: 카메라 앞 / 주황색: 오른쪽 / 녹색: 실제 이동. 버튼은 클릭하여 여러 개를 동시에 활성화할 수 있다.</figcaption></figure></section><section id="setup"><h2>02. Unity 씬 및 입력 준비</h2><div class="grid"><div class="panel"><h3>Hierarchy</h3><pre>Main Camera
+ └─ Cinemachine Brain
+FreeLook Camera
+ ├─ Cinemachine Camera
+ ├─ Orbital Follow
+ └─ Rotation Composer
+Player
+ ├─ CharacterController
+ ├─ MoveCharacterController
+ ├─ Character Model
+ └─ CameraTarget</pre></div><div class="panel"><h3>Input System</h3><p>Package Manager에서 Input System을 설치하고 Active Input Handling을 Input System Package (New) 또는 Both로 설정한다. 기존 입력 자산을 그대로 사용해도 된다.</p><p>Input Actions에 Player Action Map을 생성한다.</p></div></div><table><thead><tr><th>설정</th><th>Move</th><th>Jump</th></tr></thead><tbody><tr><td>Action Type</td><td>Value</td><td>Button</td></tr><tr><td>Control Type</td><td>Vector2</td><td>Button</td></tr><tr><td>Binding</td><td>2D Vector Composite</td><td>&lt;Keyboard&gt;/space</td></tr><tr><td>Up / Down</td><td>W / S</td><td>—</td></tr><tr><td>Left / Right</td><td>A / D</td><td>—</td></tr><tr><td>Gamepad (선택)</td><td>Left Stick</td><td>Button South</td></tr></tbody></table><p>Move에 Add Up/Down/Left/Right Composite(2D Vector)를 설정한다. Gamepad는 별도 Binding으로 등록한다. Dynamic Update 입력 처리를 사용하는 일반적인 단일 플레이어 구성이다.</p></section><section id="fullcode"><h2>03. 전체 C# 코드</h2><p>기존 <code>MoveCharacterController.cs</code>를 아래 코드로 교체한다. 카메라 이동을 위한 Cinemachine 전용 API가 없으므로 Cinemachine 2.x와 3.x에서 모두 적용할 수 있다. 기존 멤버 이름, 점프·중력·충돌 처리 기능은 유지했다.</p><div class="call">선택적 캐릭터 회전 기능을 전체 코드에 포함했으며 기본값은 OFF다. 직접 관리하는 입력 활성화만 해제하도록 보완했다. PlayerInput이 공유 Action을 관리하는 프로젝트라면 활성화·비활성화 책임을 PlayerInput으로 일원화해야 한다.</div><div class="toolbar"><strong>MoveCharacterController.cs</strong><button onclick="copyCode('fullCode',this)">코드 복사</button></div><pre><code id="fullCode">using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(CharacterController))]
+public class MoveCharacterController : MonoBehaviour
+{
+    [Header(&quot;Component&quot;)]
+    // 캐릭터의 이동과 충돌을 처리하는 컴포넌트이다.
+    [SerializeField] CharacterController m_cc;
+
+    // Cinemachine Brain이 제어하는 실제 Main Camera의 Transform이다.
+    [SerializeField] Transform m_cameraTransform;
+
+    [Header(&quot;Movement&quot;)]
+    // 초당 이동 거리이다.
+    [SerializeField, Min(0f)] float m_moveSpeed = 5f;
+
+    [Header(&quot;Rotation&quot;)]
+    // 체크하면 캐릭터가 이동 방향으로 회전한다.
+    // 기존 코드와 동일하게 회전하지 않도록 기본값은 false이다.
+    [SerializeField] bool m_faceMoveDirection = false;
+    // 초당 회전 각도이다.
+    [SerializeField, Min(0f)] float m_rotationSpeed = 720f;
+
+    [Header(&quot;Jump &amp; Gravity&quot;)]
+    // 목표 점프 높이이다. 실제 높이는 프레임 간격에 따라 달라질 수 있다.
+    [SerializeField, Min(0.01f)] float m_jumpHeight = 1.2f;
+    // 아래 방향 중력 가속도이다. 반드시 음수로 설정한다.
+    [SerializeField] float m_gravity = -18f;
+    // 지면에 접촉한 상태를 유지하기 위한 작은 하향 속도이다.
+    [SerializeField] float m_groundedVelocity = -2f;
+
+    [Header(&quot;Input Action&quot;)]
+    // W, A, S, D 또는 왼쪽 스틱의 Vector2 입력이다.
+    [SerializeField] InputActionProperty m_moveAction;
+    // Space 또는 게임패드 버튼의 Button 입력이다.
+    [SerializeField] InputActionProperty m_jumpAction;
+
+    // InputActionProperty에서 가져온 실제 입력 객체이다.
+    private InputAction m_move;
+    private InputAction m_jump;
+
+    // 이 스크립트가 직접 활성화한 입력만 비활성화하기 위한 변수이다.
+    private bool m_ownsMove;
+    private bool m_ownsJump;
+
+    // 현재 수직 속도이다. 양수는 상승, 음수는 하강을 의미한다.
+    private float m_verticalVelocity;
+
+    private void Awake()
+    {
+        // Inspector에 연결하지 않았다면 현재 오브젝트에서 찾아온다.
+        if (m_cc == null)
+        {
+            TryGetComponent(out m_cc);
+        }
+
+        // 카메라를 지정하지 않았다면 MainCamera 태그를 사용한다.
+        if (m_cameraTransform == null)
+        {
+            Camera mainCamera = Camera.main;
+            if (mainCamera != null)
+            {
+                m_cameraTransform = mainCamera.transform;
+            }
+        }
+
+        // InputActionProperty는 구조체이므로 action 자체를 확인한다.
+        m_move = m_moveAction.action;
+        m_jump = m_jumpAction.action;
+        m_verticalVelocity = 0f;
+    }
+
+    private void OnEnable()
+    {
+        // 이미 외부에서 활성화한 Action은 그대로 사용한다.
+        m_ownsMove = EnableIfNeeded(m_move);
+        m_ownsJump = EnableIfNeeded(m_jump);
+    }
+
+    private void OnDisable()
+    {
+        // 자신이 직접 활성화한 Action만 비활성화한다.
+        if (m_ownsMove) m_move?.Disable();
+        if (m_ownsJump) m_jump?.Disable();
+        m_ownsMove = false;
+        m_ownsJump = false;
+    }
+
+    private static bool EnableIfNeeded(InputAction action)
+    {
+        // 입력이 없거나 이미 활성화되어 있다면 상태를 변경하지 않는다.
+        if (action == null || action.enabled) return false;
+        action.Enable();
+        return true;
+    }
+
+    private void Update()
+    {
+        // 컨트롤러가 없거나 비활성화되어 있다면 이동하지 않는다.
+        if (m_cc == null || !m_cc.enabled) return;
+
+        // 1. 실제 카메라 방향을 기준으로 수평 이동 방향을 계산한다.
+        Vector3 moveDirection = ReadDirection();
+
+        // 2. 필요한 경우 이동 방향으로 캐릭터를 회전한다.
+        HandleRotation(moveDirection);
+
+        // 3. 이동 방향에 초당 이동 속도를 곱한다.
+        Vector3 moveVelocity = moveDirection * m_moveSpeed;
+
+        // 4. 이전 Move에서 확인된 지면 상태로 점프를 처리한다.
+        HandleJump();
+
+        // 5. 수직 속도에 중력을 누적한다.
+        ApplyGravity();
+
+        // 6. 수평 이동과 수직 이동 속도를 합친다.
+        moveVelocity.y = m_verticalVelocity;
+
+        // 7. 속도에 deltaTime을 곱하여 이번 프레임 이동 거리를 계산한다.
+        // CharacterController.Move는 중력을 자동으로 적용하지 않는다.
+        CollisionFlags flags = m_cc.Move(moveVelocity * Time.deltaTime);
+
+        // 8. Move의 충돌 결과로 천장 및 착지 상태를 처리한다.
+        HandleCollision(flags);
+    }
+
+    private Vector3 ReadDirection()
+    {
+        // 이동 입력이 없다면 수평 이동하지 않는다.
+        if (m_move == null || !m_move.enabled) return Vector3.zero;
+
+        // 입력의 x는 좌우, y는 앞뒤를 의미한다.
+        Vector2 input = m_move.ReadValue&lt;Vector2&gt;();
+
+        // 카메라가 나중에 생성되거나 교체된 경우 다시 검색한다.
+        if (m_cameraTransform == null)
+        {
+            Camera mainCamera = Camera.main;
+            if (mainCamera != null)
+            {
+                m_cameraTransform = mainCamera.transform;
+            }
+        }
+
+        // 카메라를 찾지 못하면 수평 이동을 멈춘다.
+        // 카메라 기준과 월드 기준이 갑자기 섞이지 않도록 한다.
+        if (m_cameraTransform == null) return Vector3.zero;
+
+        // 카메라의 실제 앞 방향을 XZ 평면에 투영한다.
+        // 카메라가 위아래를 바라보더라도 캐릭터는 수평 이동한다.
+        Vector3 cameraForward = Vector3.ProjectOnPlane(
+            m_cameraTransform.forward, Vector3.up);
+
+        // 카메라가 거의 수직 방향을 보면 투영된 벡터가 작아진다.
+        // 카메라의 오른쪽 방향을 사용하여 수평 앞 방향을 복구한다.
+        if (cameraForward.sqrMagnitude &lt; 0.0001f)
+        {
+            cameraForward = Vector3.Cross(
+                m_cameraTransform.right, Vector3.up);
+        }
+
+        // 앞 방향 벡터의 길이를 1로 맞춘다.
+        cameraForward.Normalize();
+
+        // 앞 방향에 수직인 오른쪽 방향을 계산한다.
+        Vector3 cameraRight = Vector3.Cross(
+            Vector3.up, cameraForward).normalized;
+
+        // 카메라 기준 좌우 및 앞뒤 벡터를 합친다.
+        Vector3 direction = cameraRight * input.x
+                          + cameraForward * input.y;
+
+        // 대각선 최대 속도는 제한하고 작은 아날로그 입력은 유지한다.
+        return Vector3.ClampMagnitude(direction, 1f);
+    }
+
+    private void HandleRotation(Vector3 moveDirection)
+    {
+        // 옵션이 꺼져 있거나 입력이 없다면 회전하지 않는다.
+        if (!m_faceMoveDirection || moveDirection.sqrMagnitude &lt; 0.0001f)
+            return;
+
+        // 이동 방향을 바라보는 목표 회전을 계산한다.
+        Quaternion targetRotation = Quaternion.LookRotation(
+            moveDirection, Vector3.up);
+
+        // 현재 회전에서 목표 회전으로 일정한 각도 속도로 회전한다.
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation, targetRotation,
+            m_rotationSpeed * Time.deltaTime);
+    }
+
+    private void HandleJump()
+    {
+        // 공중에서는 새로운 점프를 실행하지 않는다.
+        if (!m_cc.isGrounded) return;
+
+        // 지면에 닿아 있고 하강 중이면 작은 하향 속도로 초기화한다.
+        if (m_verticalVelocity &lt; 0f)
+        {
+            m_verticalVelocity = m_groundedVelocity;
+        }
+
+        // 점프 입력이 활성화되어 있어야 한다.
+        if (m_jump == null || !m_jump.enabled) return;
+
+        // 버튼을 처음 누른 프레임에만 점프한다.
+        if (m_jump.WasPressedThisFrame())
+        {
+            // 초기 점프 속도 = sqrt(높이 × -2 × 중력)
+            m_verticalVelocity = Mathf.Sqrt(m_jumpHeight * -2f * m_gravity);
+        }
+    }
+
+    private void ApplyGravity()
+    {
+        // 속도 변화량 = 가속도 × 시간
+        m_verticalVelocity += m_gravity * Time.deltaTime;
+    }
+
+    private void HandleCollision(CollisionFlags collisionFlags)
+    {
+        // 상승 중 천장에 부딪히면 수직 상승 속도를 제거한다.
+        if ((collisionFlags &amp; CollisionFlags.Above) != 0 &amp;&amp;
+            m_verticalVelocity &gt; 0f)
+        {
+            m_verticalVelocity = 0f;
+        }
+
+        // 하강 중 지면에 착지하면 누적 낙하 속도를 초기화한다.
+        if ((collisionFlags &amp; CollisionFlags.Below) != 0 &amp;&amp;
+            m_verticalVelocity &lt; 0f)
+        {
+            m_verticalVelocity = m_groundedVelocity;
+        }
+    }
+}</code></pre></section><section id="core"><h2>04. 핵심 코드 단계별 해설</h2><h3>① 실제 카메라를 참조한다</h3><div class="toolbar"><strong>카메라 참조</strong><button onclick="copyCode('camCode',this)">코드 복사</button></div><pre><code id="camCode">[SerializeField] Transform m_cameraTransform;
+// Inspector에 연결하지 않았다면 Camera.main.transform 사용</code></pre><p>Cinemachine Brain은 최종 카메라 위치와 회전을 실제 Main Camera에 반영한다. FreeLook 자체 대신 실제 출력 카메라를 연결하면 활성 카메라 전환에도 같은 참조를 사용할 수 있다.</p><h3>② 수평 앞 방향을 구한다</h3><figure><svg viewBox="0 0 750 240" role="img" aria-label="카메라의 수직 성분을 제거하여 수평 방향으로 투영"><defs><marker id="pb" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#267cb5"/></marker><marker id="pg" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#088677"/></marker></defs><path d="M45 205 L570 205 L700 155 L175 155Z" fill="#e3edf3" stroke="#a4b6c3"/><path d="M120 54 L505 178" stroke="#267cb5" stroke-width="4" marker-end="url(#pb)"/><path d="M120 54 V178" stroke="#cc654c" stroke-width="3" stroke-dasharray="7 5"/><path d="M120 178 H505" stroke="#088677" stroke-width="4" marker-end="url(#pg)"/><path d="M120 166 H132 V178" stroke="#8b9aaa" fill="none"/><g font-size="16" fill="#263f56"><text x="86" y="37">Camera</text><text x="263" y="86" fill="#267cb5">camera.forward</text><text x="35" y="120" fill="#cc654c">Y 성분</text><text x="270" y="167" fill="#088677">수평 Forward</text><text x="565" y="225">XZ 평면</text></g><rect x="88" y="45" width="32" height="23" rx="3" fill="#344e63"/><path d="M120 49 L134 44 V69 L120 65Z" fill="#344e63"/></svg><figcaption>ProjectOnPlane은 카메라의 위아래 방향 성분을 제거한다. 점프 및 중력은 별도로 처리한다.</figcaption></figure><div class="toolbar"><strong>평면 투영</strong><button onclick="copyCode('projectCode',this)">코드 복사</button></div><pre><code id="projectCode">Vector3 cameraForward = Vector3.ProjectOnPlane(
+    m_cameraTransform.forward, Vector3.up);
+cameraForward.Normalize();</code></pre><p>수평 벡터의 길이를 1로 만들면 카메라의 수직 각도 때문에 이동 속도가 느려지는 현상을 방지한다. 거의 수직인 경우에는 전체 코드의 Cross 대체 계산을 사용한다.</p><h3>③ 수평 오른쪽 방향을 구한다</h3><div class="toolbar"><strong>외적</strong><button onclick="copyCode('crossCode',this)">코드 복사</button></div><pre><code id="crossCode">Vector3 cameraRight = Vector3.Cross(
+    Vector3.up, cameraForward).normalized;</code></pre><p>Up과 Forward에 수직인 Right를 구한다. 순서를 바꾸면 반대 방향이 된다. 카메라의 롤이 있어도 수평 앞·오른쪽의 직교 관계를 유지한다.</p><h3>④ 입력과 방향을 합친다</h3><div class="formula">Direction = Right × input.x + Forward × input.y</div><div class="toolbar"><strong>방향 계산</strong><button onclick="copyCode('dirCode',this)">코드 복사</button></div><pre><code id="dirCode">Vector3 direction = cameraRight * input.x
+                  + cameraForward * input.y;
+return Vector3.ClampMagnitude(direction, 1f);</code></pre><p>예를 들어 카메라 Y 회전이 90°라면 W 입력은 월드 +X 방향으로 이동한다. W+D 동시 입력은 길이가 최대 1로 제한된다. 게임패드 입력이 (0, 0.5)라면 길이 0.5는 그대로 보존된다.</p></section><section id="flow"><h2>05. Update와 점프 처리 흐름</h2><figure><svg viewBox="0 0 700 290" role="img" aria-label="Update 함수의 실행 순서"><g fill="#e4eff5" stroke="#8cabbc"><rect x="20" y="20" width="195" height="65" rx="8"/><rect x="252" y="20" width="195" height="65" rx="8"/><rect x="484" y="20" width="195" height="65" rx="8"/><rect x="484" y="130" width="195" height="65" rx="8"/><rect x="252" y="130" width="195" height="65" rx="8"/><rect x="20" y="130" width="195" height="65" rx="8"/><rect x="20" y="225" width="195" height="50" rx="8"/></g><g text-anchor="middle" fill="#213c50" font-size="15"><text x="117" y="48">ReadDirection</text><text x="117" y="68">카메라 기준 이동</text><text x="349" y="48">HandleRotation</text><text x="349" y="68">선택적 회전</text><text x="581" y="48">HandleJump</text><text x="581" y="68">점프 속도 계산</text><text x="581" y="158">ApplyGravity</text><text x="581" y="178">중력 누적</text><text x="349" y="158">Velocity 합산</text><text x="349" y="178">수평 + 수직</text><text x="117" y="158">Move</text><text x="117" y="178">이동 및 충돌</text><text x="117" y="255">HandleCollision</text></g><g stroke="#087e78" stroke-width="2.5" fill="none"><path d="M215 52 H248 l-8 -6 m8 6 l-8 6 M447 52 H480 l-8 -6 m8 6 l-8 6 M581 85 V126 l-6 -8 m6 8 l6 -8 M484 162 H451 l8 -6 m-8 6 l8 6 M252 162 H219 l8 -6 m-8 6 l8 6 M117 195 V221 l-6 -8 m6 8 l6 -8"/></g></svg><figcaption>프레임마다 한 번 Move를 호출하며 CollisionFlags로 착지와 천장 충돌을 확인한다.</figcaption></figure><p>CharacterController.Move는 중력을 자동으로 적용하지 않는다. 수직 속도는 직접 누적하고 지면 접촉 여부는 이전 Move 결과를 이용한다.</p><div class="formula">v = √(−2 × g × h) = √(36 × 1.2) ≈ 6.57 m/s</div><p>기존 설정인 Jump Height 1.2, Gravity -18을 유지했다. 수치 적분 및 프레임 간격에 따라 실제 점프 높이는 달라질 수 있다. Grounded Velocity -2는 지면 접촉을 유지하기 위한 작은 하향 속도다.</p></section><section id="inspector"><h2>06. Inspector 연결 및 캐릭터 회전</h2><div class="inspector"><h4>▾ Move Character Controller (Script)</h4><div class="field"><span>Cc</span><b>Player (Character Controller)</b></div><div class="field"><span>Camera Transform</span><b>Main Camera (Transform)</b></div><div class="field"><span>Move Speed</span><b>5</b></div><div class="field"><span>Face Move Direction</span><b>OFF</b></div><div class="field"><span>Rotation Speed</span><b>720</b></div><div class="field"><span>Jump Height</span><b>1.2</b></div><div class="field"><span>Gravity</span><b>-18</b></div><div class="field"><span>Grounded Velocity</span><b>-2</b></div><div class="field"><span>Move Action</span><b>Player / Move</b></div><div class="field"><span>Jump Action</span><b>Player / Jump</b></div></div><ol class="steps"><li>Player를 선택해 MoveCharacterController를 추가하거나 기존 컴포넌트를 유지한다.</li><li>Camera Transform에 Main Camera를 드래그한다. Main Camera 태그가 MainCamera이면 자동 연결도 가능하다.</li><li>Move Action과 Jump Action에 해당 Input Action을 연결한다.</li><li>Face Move Direction을 OFF로 시작하고, RPG처럼 몸을 이동 방향으로 돌리려면 ON으로 변경한다.</li></ol><table><thead><tr><th>옵션</th><th>동작</th></tr></thead><tbody><tr><td>OFF</td><td>캐릭터 회전 없음. 기존 회전 또는 조준 로직을 따로 사용할 수 있음.</td></tr><tr><td>ON</td><td>이동 입력에 맞춰 Y축 회전. RPG, 3인칭 액션에 적합.</td></tr></tbody></table><div class="call">회전 시 FreeLook이 함께 돌거나 입력 방향이 계속 변한다면 Orbital Follow의 Binding Mode를 World Space로 시험한다. 2.x는 FreeLook의 Binding Mode에서 설정한다. 실제 시점/조준에 캐릭터 회전이 필요하면 다른 모드가 더 적합할 수 있다.</div></section><section id="test"><h2>07. 실행 테스트 및 문제 해결</h2><table><thead><tr><th>테스트</th><th>조작</th><th>기대 결과</th></tr></thead><tbody><tr><td>카메라 0°</td><td>W 입력</td><td>월드 +Z 이동</td></tr><tr><td>카메라 90°</td><td>W 입력</td><td>월드 +X 이동</td></tr><tr><td>카메라 위·아래 회전</td><td>W 입력</td><td>수평으로만 이동</td></tr><tr><td>대각선</td><td>W+D</td><td>최대 속도 5 유지</td></tr><tr><td>점프</td><td>Space 유지</td><td>자동 연속 점프 안 함</td></tr><tr><td>천장/지면</td><td>점프 후 충돌</td><td>상승 또는 낙하 속도 초기화</td></tr><tr><td>회전</td><td>Face Move Direction ON</td><td>입력 방향 회전</td></tr></tbody></table><label class="check"><input type="checkbox">Main Camera가 Camera Transform에 연결되어 있음</label><label class="check"><input type="checkbox">Move Action은 Vector2이며 Jump Action은 Button</label><label class="check"><input type="checkbox">CharacterController 활성화 및 Collider가 있는 Ground 존재</label><label class="check"><input type="checkbox">Gravity와 Grounded Velocity는 음수</label><label class="check"><input type="checkbox">카메라를 회전해도 이동 방향이 정상적으로 변경</label><label class="check"><input type="checkbox">다른 컴포넌트와 입력 활성화 책임 또는 회전 제어가 충돌하지 않음</label><button style="margin-top:12px" onclick="resetChecks()">체크 초기화</button><h3>이동 방향이 어긋나거나 떨리는 경우</h3><p>카메라가 LateUpdate에서 갱신되는 구성에서는 Update의 이동이 마지막으로 갱신된 카메라 방향을 사용한다. 먼저 Cinemachine Brain의 업데이트 설정과 카메라·플레이어 이동 순서를 확인한다. 임의로 Move를 LateUpdate나 FixedUpdate로 옮기면 입력 처리와 지면 판정이 달라질 수 있다.</p><p>카메라를 찾을 수 없으면 이 코드에서는 수평 이동을 멈추고 점프·중력은 유지한다. Main Camera 연결 및 태그를 확인한다. 여러 카메라가 있는 경우 명시적 참조를 권장한다.</p></section><section id="refs"><h2>08. 공식 문서와 적용 범위</h2><ul><li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CharacterController.Move.html">CharacterController.Move</a></li><li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Vector3.ProjectOnPlane.html">Vector3.ProjectOnPlane</a></li><li><a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Vector3.Cross.html">Vector3.Cross</a></li><li><a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/api/UnityEngine.InputSystem.InputAction.html">Input System · InputAction</a></li><li><a href="https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineBrain.html">Cinemachine 3.1 · Brain</a></li><li><a href="https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineOrbitalFollow.html">Cinemachine 3.1 · Orbital Follow</a></li></ul><p class="small">Unity 6.x 및 Input System 기반 단일 플레이어 CharacterController를 전제로 한다. 소스는 설명용 완성 예제로 작성했으며 실제 Unity Editor에서 컴파일·Play Mode 검증은 수행하지 않았다. 공유 Action 관리, 네트워크 권한, 루트 모션, 카메라 스위칭은 프로젝트에 맞춰 별도 검토가 필요하다.</p></section><footer>Unity 실습 교재 · 그림 및 Inspector는 설명용 모식도 · 공식 문서 기준</footer></main><script>function copyCode(id,btn){const t=document.getElementById(id).textContent;const done=()=>{btn.textContent='복사 완료';setTimeout(()=>btn.textContent='코드 복사',1800)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done));}else{fallback(t,done)}}function fallback(t,done){const e=document.createElement('textarea');e.value=t;document.body.append(e);e.select();try{if(document.execCommand('copy'))done();else alert('코드를 직접 선택해 복사하세요.')}catch{alert('코드를 직접 선택해 복사하세요.')}e.remove()}function resetChecks(){document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false)}let keys=new Set(['W']);function toggleKey(k){keys.has(k)?keys.delete(k):keys.add(k);drawMove()}function resetSim(){keys=new Set(['W']);document.getElementById('yaw').value=45;drawMove()}function drawMove(){let a=+document.getElementById('yaw').value;let r=a*Math.PI/180;let x=Number(keys.has('D'))-Number(keys.has('A'));let y=Number(keys.has('W'))-Number(keys.has('S'));let m=Math.max(1,Math.hypot(x,y));let dx=(Math.cos(r)*x+Math.sin(r)*y)/m;let dz=(-Math.sin(r)*x+Math.cos(r)*y)/m;document.getElementById('yawText').textContent=a+'°';document.getElementById('cameraGroup').setAttribute('transform',`rotate(${a} 320 185)`);let ar=document.getElementById('moveArrow');ar.setAttribute('x2',320+dx*125);ar.setAttribute('y2',185-dz*125);ar.style.display=Math.hypot(dx,dz)>0.001?'':'none';let f=v=>Math.abs(v)<.005?'0.00':v.toFixed(2);document.getElementById('vectorText').textContent=`입력 (${x}, ${y}) → 이동 (${f(dx)}, 0, ${f(dz)})`;for(let k of ['W','A','S','D']){let b=document.getElementById('key'+k);b.setAttribute('aria-pressed',keys.has(k));b.style.background=keys.has(k)?'#087e78':'white';b.style.color=keys.has(k)?'white':'#123b53'}}drawMove();</script></body></html>
